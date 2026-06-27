@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Aisha 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd6e7 0%, #ffecf5 40%, #e8d5ff 80%, #d0e8ff 100%);
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating bubbles background */
+  .bubble {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.18;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.18; }
+    100% { transform: translateY(-15vh) scale(1.1); opacity: 0; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2.5px solid rgba(255, 180, 210, 0.45);
+    border-radius: 36px;
+    padding: 48px 44px 44px;
+    max-width: 420px;
+    width: 90vw;
+    text-align: center;
+    box-shadow:
+      0 8px 40px rgba(220, 100, 160, 0.13),
+      0 2px 12px rgba(180, 130, 255, 0.1),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    position: relative;
+    z-index: 10;
+    animation: cardPop 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes cardPop {
+    from { transform: scale(0.7) translateY(30px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .nomer-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffb3d4, #d4a8ff);
+    color: white;
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 16px rgba(212, 100, 180, 0.28);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(212,100,180,0.28); }
+    50% { transform: scale(1.04); box-shadow: 0 6px 24px rgba(212,100,180,0.42); }
+  }
+
+  .greeting {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #c47ab8;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .question {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #5a3a7e;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .question span {
+    background: linear-gradient(90deg, #e060a0, #9b59d0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .emoji-row {
+    font-size: 1.6rem;
+    margin-bottom: 32px;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    position: relative;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #f76cb0, #c45cdf);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 44px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(200, 80, 180, 0.38);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-yes:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(200, 80, 180, 0.5);
+  }
+
+  .btn-yes:active {
+    transform: scale(0.97);
+  }
+
+  .btn-no {
+    background: rgba(200, 180, 220, 0.35);
+    color: #9b7bb5;
+    border: 2px solid rgba(180, 140, 220, 0.4);
+    border-radius: 999px;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    letter-spacing: 0.3px;
+    position: absolute;
+  }
+
+  /* Result screen */
+  .result {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: cardPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  .result.show { display: flex; }
+  .question-area { display: block; }
+  .question-area.hide { display: none; }
+
+  .result-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    animation: bounce 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes bounce {
+    from { transform: scale(0) rotate(-20deg); }
+    to   { transform: scale(1) rotate(0deg); }
+  }
+
+  .result-text {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #5a3a7e;
+    margin-bottom: 8px;
+  }
+
+  .result-sub {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #c47ab8;
+  }
+
+  /* Confetti dots on yes */
+  .confetti-dot {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: confettiFall 1.2s ease-in forwards;
+    z-index: 999;
+  }
+
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- QUESTION AREA -->
+  <div class="question-area" id="questionArea">
+    <div class="nomer-tag">📱 Nih nomer ziel 087781427509</div>
+    <div class="greeting">Hey Aisha,</div>
+    <div class="question"><span>Zlad / Ziel ganteng ga?</span></div>
+    <div class="emoji-row">🥺✨</div>
+    <div class="btn-row" id="btnRow">
+      <button class="btn-yes" onclick="handleYes()">Yes 💕</button>
+      <button class="btn-no" id="btnNo" onmouseenter="runAway()" ontouchstart="runAway()">No</button>
+    </div>
+  </div>
+
+  <!-- RESULT AREA -->
+  <div class="result" id="resultArea">
+    <div class="result-emoji">🎉💖✨</div>
+    <div class="result-text">Yeay, makasih Aisha!!</div>
+    <div class="result-sub">Ziel tau kok kamu jujur 😘</div>
+  </div>
+</div>
+
+<script>
+  // Generate background bubbles
+  const colors = ['#ffb3d4','#d4a8ff','#a8d8ff','#ffe0a8','#b3ffd4'];
+  for (let i = 0; i < 22; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 30 + Math.random() * 80;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}vw;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${6+Math.random()*10}s;
+      animation-delay:${-Math.random()*12}s;
+    `;
+    document.body.appendChild(b);
+  }
+
+  // No button run away
+  const btnNo = document.getElementById('btnNo');
+  let noPlaced = false;
+
+  function runAway() {
+    const card = document.querySelector('.card');
+    const cr = card.getBoundingClientRect();
+    const maxX = window.innerWidth - 90;
+    const maxY = window.innerHeight - 60;
+
+    let rx, ry;
+    // Keep it outside the card area
+    do {
+      rx = 20 + Math.random() * (maxX - 20);
+      ry = 20 + Math.random() * (maxY - 20);
+    } while (
+      rx > cr.left - 50 && rx < cr.right + 50 &&
+      ry > cr.top - 50 && ry < cr.bottom + 50
+    );
+
+    btnNo.style.position = 'fixed';
+    btnNo.style.left = rx + 'px';
+    btnNo.style.top = ry + 'px';
+    btnNo.style.transition = 'left 0.22s cubic-bezier(0.34,1.56,0.64,1), top 0.22s cubic-bezier(0.34,1.56,0.64,1)';
+    noPlaced = true;
+  }
+
+  function handleYes() {
+    // Hide no button if floating
+    btnNo.style.display = 'none';
+
+    // Confetti burst
+    const colors2 = ['#f76cb0','#c45cdf','#ffd700','#80e0a0','#a8d8ff'];
+    for (let i = 0; i < 35; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'confetti-dot';
+      dot.style.left = (20 + Math.random() * 60) + 'vw';
+      dot.style.top = '-10px';
+      dot.style.background = colors2[Math.floor(Math.random()*colors2.length)];
+      dot.style.animationDelay = (Math.random()*0.6)+'s';
+      dot.style.width = dot.style.height = (6+Math.random()*12)+'px';
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 1800);
+    }
+
+    document.getElementById('questionArea').classList.add('hide');
+    document.getElementById('resultArea').classList.add('show');
+  }
+</script>
+</body>
+</html>
